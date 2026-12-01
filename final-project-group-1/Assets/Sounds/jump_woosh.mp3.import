@@ -2,7 +2,7 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-uid="uid://d2qtd8jy3q82j"
+uid="uid://dlpl8yrf1a2e7"
 path="res://.godot/imported/jump_woosh.mp3-ec755c72ea54a1cebe3da22622a366c3.mp3str"
 
 [deps]
@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/jump_woosh.mp3-ec755c72ea54a1cebe3da22622a366
 [params]
 
 loop=false
-loop_offset=0.0
-bpm=0.0
+loop_offset=0
+bpm=0
 beat_count=0
 bar_beats=4
