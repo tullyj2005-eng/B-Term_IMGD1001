@@ -694,8 +694,6 @@ ignore_time_scale = true
 [node name="Timer2" type="Timer" parent="." unique_id=1725523102]
 wait_time = 0.5
 
-[node name="Timer3" type="Timer" parent="." unique_id=670659396]
-
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=214614006]
 stream = ExtResource("10_tx1dd")
 pitch_scale = 0.8
