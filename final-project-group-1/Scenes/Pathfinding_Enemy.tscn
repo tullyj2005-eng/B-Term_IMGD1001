@@ -254,19 +254,11 @@ animation = &"Attack"
 shape = SubResource("CircleShape2D_hk511")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1879719331]
+target_position = Vector2(-78, 12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=15654298]
 position = Vector2(-2, -4)
 shape = SubResource("CapsuleShape2D_hk511")
 
-[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1191668715]
-target_position = Vector2(500, 1)
-
-[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1870642284]
-target_position = Vector2(-500, -1)
-
-[node name="Timer" type="Timer" parent="." unique_id=1116197953]
-ignore_time_scale = true
-
-[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -16,7 +16,6 @@ var in_attack = false
 @onready var timer: Timer = $Timer
 @onready var health_bar: AnimatedSprite2D = $Camera2D/health_bar
 @onready var timer_2: Timer = $Timer2
-@onready var timer_3: Timer = $Timer3
 @onready var jump_sound: AudioStreamPlayer2D = $JumpSound
 @onready var animated_sprite_attack1: AnimatedSprite2D = $AnimatedSprite2D_attack1
 
