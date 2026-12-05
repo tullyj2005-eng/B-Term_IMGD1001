@@ -10,7 +10,7 @@ var max_health = 100
 var target_frame = 0
 var in_attack = false
 
-@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var hitbox: CollisionShape2D = $Hitbox
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animated_sprite_wings: AnimatedSprite2D = $AnimatedSprite2D_wings
 @onready var timer: Timer = $Timer
@@ -127,7 +127,7 @@ func get_health_frame() -> int:
 
 func update_health_bar():
 	if health <= 0:
-		collision_shape_2d.disabled = true
+		hitbox.disabled = true
 		timer_2.start()
 	target_frame = get_health_frame()
 	if target_frame > health_bar.frame:

@@ -48,6 +48,16 @@ text = "
 			                      Version Notes
 ____________________________________________
 
+Sprint 5:
+
+- Added background and ambient object tiles to the game
+- Added a one-way platform tile to the game
+- Expanded the tutorial level in preparation for creating the main level
+- Added a background music track to the game
+- Started working on a player attack hitbox
+- Updated the credits to be more specific
+____________________________________________
+
 Sprint 4:
 
 - Came up with a tentative title for the game

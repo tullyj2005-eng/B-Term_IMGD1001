@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://gn13ypo3paat"]
 
-[ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/Groundtiles.png" id="1_b07c4"]
+[ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/groundtiles.png" id="1_b07c4"]
 [ext_resource type="Texture2D" uid="uid://bahjudag74hfe" path="res://Assets/Sprites/background spritesheet.png" id="1_db73o"]
 [ext_resource type="PackedScene" uid="uid://p35688kaps4r" path="res://Scenes/player.tscn" id="2_2ytpj"]
-[ext_resource type="PackedScene" uid="uid://vhuwyy33g27i" path="res://Scenes/Pathfinding_Enemy.tscn" id="3_2ytpj"]
+[ext_resource type="PackedScene" uid="uid://6n3lb1dkkagn" path="res://Scenes/Pathfinding_Enemy.tscn" id="3_2ytpj"]
+[ext_resource type="AudioStream" uid="uid://r73nj87eu4j" path="res://Assets/Music/main_theme.mp3" id="5_npfmg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_npfmg"]
 texture = ExtResource("1_db73o")
@@ -79,3 +80,8 @@ position = Vector2(849, -32)
 
 [node name="Enemy2" parent="." unique_id=1030438016 groups=["Enemy"] instance=ExtResource("3_2ytpj")]
 position = Vector2(1842, -65)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=622260919]
+stream = ExtResource("5_npfmg")
+autoplay = true
+bus = &"Music"

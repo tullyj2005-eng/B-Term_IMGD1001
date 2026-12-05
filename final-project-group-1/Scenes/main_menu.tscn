@@ -167,7 +167,6 @@ vertical_alignment = 1
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1228561255]
 stream = ExtResource("3_1ehe0")
 autoplay = true
-bus = &"Music"
 
 [connection signal="pressed" from="Buttons/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Buttons/VersionNotes" to="." method="_on_version_notes_pressed"]
