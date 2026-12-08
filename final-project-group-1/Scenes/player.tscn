@@ -718,7 +718,7 @@ libraries/ = SubResource("AnimationLibrary_7dp3o")
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack_Hitbox" unique_id=1151813815]
-position = Vector2(26.5, -35.5)
+position = Vector2(29, -37)
 shape = SubResource("RectangleShape2D_c2oyk")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=405378284]

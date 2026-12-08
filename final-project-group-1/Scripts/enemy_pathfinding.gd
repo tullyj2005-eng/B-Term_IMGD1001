@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, speed)
 		sprite.play("Idle")
 
-	move_and_slide()   
+	move_and_slide()
 
 
 
@@ -51,7 +51,7 @@ func get_visible_player() -> Node2D:
 		return null
 
 
-	var aim_point := raycast.global_position + to_target.normalized() * (to_target.length() + ray_overshoot)
+	var aim_point := get_aim_point(target)   # end the ray at the center of the player's body
 	raycast.target_position = raycast.to_local(aim_point)
 	raycast.force_raycast_update()
 
@@ -62,17 +62,17 @@ func get_visible_player() -> Node2D:
 
 # Center of the player's collision shape, withou this the raycast points at his feet
 func get_aim_point(body: Node2D) -> Vector2:
-	var shape := body.get_node_or_null("CollisionShape2D") as CollisionShape2D
-	if shape:
-		return shape.global_position
-	return body.global_position   
+	for child in body.get_children():
+		if child is CollisionShape2D and child.shape:
+			return child.global_position
+	return body.global_position
 
 
 func attack_player() -> void:
 	is_attacking = true
 	velocity.x = 0.0
 	sprite.play("Attack")
-	await sprite.animation_finished  
+	await sprite.animation_finished
 	is_attacking = false
 
 
