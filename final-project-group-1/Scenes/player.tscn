@@ -522,6 +522,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [1]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Attack_Hitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_ukyrk"]
 resource_name = "attack"
@@ -549,6 +561,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Attack_Hitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7dp3o"]
@@ -720,6 +744,7 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack_Hitbox" unique_id=1151813815]
 position = Vector2(26.5, -35.5)
 shape = SubResource("RectangleShape2D_c2oyk")
+disabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=405378284]
 position = Vector2(0, -23)
@@ -759,7 +784,6 @@ scale = Vector2(0.333, 0.333)
 [node name="Area2D" type="Area2D" parent="." unique_id=1461503432]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=492749684]
-visible = false
 position = Vector2(0, -27.5)
 shape = SubResource("RectangleShape2D_hk511")
 

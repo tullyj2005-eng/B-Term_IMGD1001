@@ -12,12 +12,14 @@ var in_attack = false
 
 @onready var hitbox: CollisionShape2D = $Hitbox
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animated_sprite_attack: AnimatedSprite2D = $AnimatedSprite2D_attack
+@onready var animation_player_attack: AnimationPlayer = $AnimationPlayer_attack
+@onready var attack_hitbox: CollisionShape2D = $Attack_Hitbox/CollisionShape2D
 @onready var animated_sprite_wings: AnimatedSprite2D = $AnimatedSprite2D_wings
 @onready var timer: Timer = $Timer
 @onready var health_bar: AnimatedSprite2D = $Camera2D/health_bar
 @onready var timer_2: Timer = $Timer2
 @onready var jump_sound: AudioStreamPlayer2D = $JumpSound
-@onready var animated_sprite_attack: AnimatedSprite2D = $AnimatedSprite2D_attack
 
 
 func _ready():
@@ -69,7 +71,8 @@ func _physics_process(delta: float) -> void:
 		# Play the primary attack animation
 		animated_sprite_attack.visible = true
 		animated_sprite_attack.frame = 0
-		animated_sprite_attack.play("attack_primary")
+		animation_player_attack.play("attack")
+		
 		# Put the player in the attack state
 		in_attack = true
 		disable_input(1.0)
@@ -80,11 +83,13 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_wings.flip_h = false
 		animated_sprite_attack.flip_h = false
 		animated_sprite_attack.position.x = 22
+		attack_hitbox.position.x = 26.5
 	elif direction < 0:
 		animated_sprite.flip_h = true
 		animated_sprite_wings.flip_h = true
 		animated_sprite_attack.flip_h = true
 		animated_sprite_attack.position.x = -22
+		attack_hitbox.position.x = -26.5
 	
 	# Play animations
 	if is_on_floor():
