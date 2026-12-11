@@ -2,18 +2,24 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -450.0
+var input_enabled = true
 var total_jumps = 2
 var in_collider = true
 var health = 100
 var max_health = 100
 var target_frame = 0
+var in_attack = false
 
-@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var hitbox: CollisionShape2D = $Hitbox
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animated_sprite_attack: AnimatedSprite2D = $AnimatedSprite2D_attack
+@onready var animation_player_attack: AnimationPlayer = $AnimationPlayer_attack
+@onready var attack_hitbox: CollisionShape2D = $Attack_Hitbox/CollisionShape2D
 @onready var animated_sprite_wings: AnimatedSprite2D = $AnimatedSprite2D_wings
 @onready var timer: Timer = $Timer
 @onready var health_bar: AnimatedSprite2D = $Camera2D/health_bar
 @onready var timer_2: Timer = $Timer2
+@onready var jump_sound: AudioStreamPlayer2D = $JumpSound
 
 
 func _ready():
@@ -25,6 +31,7 @@ func _ready():
 
 
 func _physics_process(delta: float) -> void:
+	move_and_slide()
 	
 	# Add the gravity
 	if not is_on_floor():
@@ -33,7 +40,22 @@ func _physics_process(delta: float) -> void:
 	# Refill jumps
 	if is_on_floor():
 		total_jumps = 2
-		
+	
+	# Apply proper movement for attacks
+	if in_attack == true:
+		if animated_sprite.flip_h == false:
+			velocity.x = -20
+		else:
+			velocity.x = 20
+	
+	# Check if input is enabled; if not, skip all following code
+	if not input_enabled:
+		if in_attack == true:
+			animated_sprite.play("attack")
+		else:
+			animated_sprite.play("death")
+		return
+	
 	# Handle jump
 	if Input.is_action_just_pressed("jump") and (total_jumps > 0):
 		velocity.y = JUMP_VELOCITY
@@ -42,15 +64,35 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_wings.visible = true
 		animated_sprite_wings.frame = 0
 		animated_sprite_wings.play("wings")
+		jump_sound.play()
 	
 	# Get the input direction: -1, 0, 1
 	var direction := Input.get_axis("move_left", "move_right")
 	
+	# Handle primary attack
+	if Input.is_action_just_pressed("attack_primary"):
+		# Play the primary attack animation
+		animated_sprite_attack.visible = true
+		animated_sprite_attack.frame = 0
+		animation_player_attack.play("attack")
+		
+		# Put the player in the attack state
+		in_attack = true
+		disable_input(1.0)
+	
 	# Flip the sprite
 	if direction > 0:
 		animated_sprite.flip_h = false
+		animated_sprite_wings.flip_h = false
+		animated_sprite_attack.flip_h = false
+		animated_sprite_attack.position.x = 22
+		attack_hitbox.position.x = 26.5
 	elif direction < 0:
 		animated_sprite.flip_h = true
+		animated_sprite_wings.flip_h = true
+		animated_sprite_attack.flip_h = true
+		animated_sprite_attack.position.x = -22
+		attack_hitbox.position.x = -26.5
 	
 	# Play animations
 	if is_on_floor():
@@ -59,15 +101,23 @@ func _physics_process(delta: float) -> void:
 		else:
 			animated_sprite.play("run")
 	else:
-		animated_sprite.play("jump")
-
+		if velocity.y < 0:
+			animated_sprite.play("jump")
+		else:
+			animated_sprite.play("fall")
+	
 	# Apply movement
 	if direction:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	move_and_slide()
+
+# If called, user input gets disabled for a period of time "duration"
+func disable_input(duration: float) -> void:
+	input_enabled = false
+	await get_tree().create_timer(duration).timeout
+	input_enabled = true
 
 
 # Health Bar - it should tick down through the animation depending on how much health the player has
@@ -85,8 +135,8 @@ func get_health_frame() -> int:
 
 func update_health_bar():
 	if health <= 0:
-		Engine.time_scale = 0.5
-		collision_shape_2d.disabled = true
+		in_attack = false
+		disable_input(1.0)
 		timer_2.start()
 	target_frame = get_health_frame()
 	if target_frame > health_bar.frame:
@@ -112,7 +162,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemy"):
 		in_collider = true
 		timer.start()
-		
+
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	in_collider = false

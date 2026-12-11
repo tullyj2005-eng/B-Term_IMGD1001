@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://ckpxom6pi28k3" path="res://Assets/Fonts/alagard.ttf" id="1_0ylr1"]
 [ext_resource type="Script" uid="uid://b8ceqll852raf" path="res://Scripts/version_notes.gd" id="2_0ylr1"]
 
-[node name="CreditsScreen" type="Control" unique_id=1345445550]
+[node name="VersionNotes" type="Control" unique_id=1345445550]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,7 +30,7 @@ offset_right = 381.0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.63, 0.63, 0.63, 1)
 theme_override_fonts/font = ExtResource("1_0ylr1")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = " Press ESC to return to main menu"
 
 [node name="Version_Notes" type="RichTextLabel" parent="." unique_id=733294524]
@@ -38,27 +38,59 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 72.0
-offset_right = -72.0
+offset_left = 73.0
+offset_right = -73.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/normal_font = ExtResource("1_0ylr1")
 theme_override_font_sizes/normal_font_size = 64
 text = "
-			   Version Notes
-_________________________
+			                      Version Notes
+____________________________________________
+
+Sprint 5:
+
+- Added background and ambient object tiles to the game
+- Added a one-way platform tile to the game
+- Expanded the tutorial level in preparation for creating the main level
+- Added a background music track to the game
+- Started working on a player attack hitbox
+- Updated the credits to be more specific
+____________________________________________
+
+Sprint 4:
+
+- Came up with a tentative title for the game
+- Added a player attack animation
+- Added an \"Exit Game\" button to the title screen
+- Added a proper pause menu with \"Resume\" and \"Exit Game\" buttons
+- Changed the game to be the proper resolution and made it auto-fullscreen
+- Made some important technical changes to the player and enemy attacks
+____________________________________________
+
+Sprint 3:
+
+- Added a basic attack button, which currently just plays an animation and cuts user input
+- Added a jumping animation and sound effect
+- Added a falling animation
+- Added enemy sprites and animations
+- Added the ability to take damage and die
+- Added a pause button (very early implementation)
+- Added a controls screen to explain the controls
+- Changed version notes font size for easier readability
+____________________________________________
 
 Sprint 2:
 
 - Added basic level tiles
 - Added a basic level scene for testing
-- Made it so the “Start” button opens a test level
+- Made it so the \"Start\" button opens a test level
 - Added player scene with basic movement (walk, jump, double jump)
 - Added player sprites & animations (idle, run, wing jump)
 - Added a basic, temporary player health bar
-- Added basic pathfinding enemy scene which follows the player when they’re nearby
+- Added basic pathfinding enemy scene which follows the player when they're nearby
 - Changed the credits to scroll slightly faster
-_________________________
+____________________________________________
 
 Sprint 1:
 

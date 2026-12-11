@@ -1,54 +1,87 @@
 extends CharacterBody2D
 
-@export var speed := 150.0
-@export var sight_range := 200.0  
-@export var stop_distance := 6.0   
-@export var debug := true         
+@export var speed := 100.0
+@export var sight_range := 600.0
+@export var attack_range := 35.0
+@export var ray_overshoot := 64.0   # how far past the player the ray reaches
 
-
-@onready var pause_button = $Camera2D/Button
-@onready var ray_right: RayCast2D = $RayCastRight
-@onready var ray_left: RayCast2D = $RayCastLeft
+@onready var raycast: RayCast2D = $RayCast2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+var target: Node2D = null      #
+var is_attacking := false
 
-var last_debug := ""
 
 func _ready() -> void:
-	ray_right.target_position = Vector2(sight_range, 0)
-	ray_left.target_position = Vector2(-sight_range, 0)
-	ray_right.enabled = true
-	ray_left.enabled = true
-	ray_right.add_exception(self)
-	ray_left.add_exception(self)
-
+	raycast.enabled = true
+	raycast.hit_from_inside = true
+	raycast.add_exception(self)
 
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
- 
-	var player := find_player()
- 
-	if player:
+
+	var player := get_visible_player()
+
+	if is_attacking:
+		velocity.x = 0.0
+	elif player:
 		var dx := player.global_position.x - global_position.x
-		if abs(dx) > stop_distance:
-			velocity.x = sign(dx) * speed
-			sprite.flip_h = dx < 0.0
+		sprite.flip_h = dx < 0.0   # face the player
+		if absf(dx) <= attack_range:
+			attack_player()
 		else:
-			velocity.x = 0.0
+			velocity.x = signf(dx) * speed
+			sprite.play("Running")
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, speed)
- 
+		sprite.play("Idle")
+
 	move_and_slide()
 
 
-func find_player() -> Node2D:
-	for ray: RayCast2D in [ray_right, ray_left]:
-		var hit := ray.get_collider() if ray.is_colliding() else null
-		if hit is Node2D and hit.is_in_group("Player"):
-			return hit
+
+func get_visible_player() -> Node2D:
+	if target == null:
+		return null
+
+	var to_target := get_aim_point(target) - raycast.global_position
+	if to_target.length() > sight_range:
+		return null
+
+
+	var aim_point := get_aim_point(target)   # end the ray at the center of the player's body
+	raycast.target_position = raycast.to_local(aim_point)
+	raycast.force_raycast_update()
+
+	if raycast.is_colliding() and raycast.get_collider() == target:
+		return target
 	return null
-	
-	
- 
+
+
+# Center of the player's collision shape, withou this the raycast points at his feet
+func get_aim_point(body: Node2D) -> Vector2:
+	for child in body.get_children():
+		if child is CollisionShape2D and child.shape:
+			return child.global_position
+	return body.global_position
+
+
+func attack_player() -> void:
+	is_attacking = true
+	velocity.x = 0.0
+	sprite.play("Attack")
+	await sprite.animation_finished
+	is_attacking = false
+
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		target = body
+
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body == target:
+		target = null

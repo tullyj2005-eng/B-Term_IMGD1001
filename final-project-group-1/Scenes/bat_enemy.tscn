@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://drk55cbkc6hts"]
+
+[ext_resource type="Script" uid="uid://bmrogy2jfx1ma" path="res://Scripts/flying_enemy_pathfinding.gd" id="1_0y2n2"]
+[ext_resource type="Texture2D" uid="uid://cdkxxm8pk50nx" path="res://Assets/Sprites/Enemy_Sprite_2.png" id="2_3a63t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbhad"]
+atlas = ExtResource("2_3a63t")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwjw1"]
+atlas = ExtResource("2_3a63t")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqoxp"]
+atlas = ExtResource("2_3a63t")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukn2e"]
+atlas = ExtResource("2_3a63t")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hk511"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbhad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwjw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqoxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukn2e")
+}],
+"loop": 1,
+"name": &"Flapping",
+"speed": 9.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hk511"]
+radius = 315.03967
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ntio1"]
+
+[node name="Enemy_2" type="CharacterBody2D" unique_id=862366356]
+script = ExtResource("1_0y2n2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=447995503]
+position = Vector2(0, -2)
+scale = Vector2(0.475, 0.5)
+sprite_frames = SubResource("SpriteFrames_hk511")
+animation = &"Flapping"
+autoplay = "Flapping"
+frame_progress = 0.23603737
+
+[node name="Area2D" type="Area2D" parent="." unique_id=541979209]
+
+[node name="Detect_Player" type="CollisionShape2D" parent="Area2D" unique_id=1398043797]
+shape = SubResource("CircleShape2D_hk511")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1481634820]
+position = Vector2(-2, -5)
+target_position = Vector2(-221, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1875853022]
+position = Vector2(0, -3)
+scale = Vector2(0.6, 0.6)
+shape = SubResource("CircleShape2D_ntio1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
