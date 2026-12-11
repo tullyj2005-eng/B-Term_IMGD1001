@@ -2,7 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/Groundtiles.png" id="1_7wf4f"]
 [ext_resource type="PackedScene" uid="uid://p35688kaps4r" path="res://Scenes/player.tscn" id="2_5wa6w"]
+<<<<<<< Updated upstream
 [ext_resource type="PackedScene" uid="uid://2nqvrjn83qid" path="res://Scenes/Pathfinding_Enemy.tscn" id="3_mr5l8"]
+=======
+[ext_resource type="PackedScene" uid="uid://6n3lb1dkkagn" path="res://Scenes/knight_enemy.tscn" id="4_jvf3t"]
+[ext_resource type="PackedScene" uid="uid://drk55cbkc6hts" path="res://Scenes/bat_enemy.tscn" id="4_wgqqc"]
+>>>>>>> Stashed changes
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wgqqc"]
 texture = ExtResource("1_7wf4f")
@@ -29,5 +34,13 @@ layer_0/tile_data = PackedInt32Array(-28, 1, 0, 65508, 1, 1, -27, 65537, 0, 6550
 [node name="Player" parent="." unique_id=1318864274 instance=ExtResource("2_5wa6w")]
 position = Vector2(-150, -89)
 
+<<<<<<< Updated upstream
 [node name="Enemy" parent="." unique_id=1154192444 groups=["Enemy"] instance=ExtResource("3_mr5l8")]
 position = Vector2(325, -48)
+=======
+[node name="Enemy_2" parent="." unique_id=862366356 instance=ExtResource("4_wgqqc")]
+position = Vector2(107, -45)
+
+[node name="Enemy" parent="." unique_id=1154192444 instance=ExtResource("4_jvf3t")]
+position = Vector2(578, -71)
+>>>>>>> Stashed changes
