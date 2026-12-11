@@ -6,3 +6,5 @@ var count = 5
 func lower_count():
 	count -= 1
 	enemy_counter.text = "Enemies Left: " + str(count)
+	if count <= 0:
+		get_tree().change_scene_to_file("res://Scenes/win_screen.tscn")

@@ -61,7 +61,7 @@ theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 4
 theme_override_fonts/font = SubResource("FontVariation_a00f1")
 theme_override_font_sizes/font_size = 176
-text = "YOU WIN"
+text = "YOU WIN!"
 horizontal_alignment = 1
 vertical_alignment = 1
 

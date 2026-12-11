@@ -48,6 +48,18 @@ text = "
 			                      Version Notes
 ____________________________________________
 
+Sprint 6:
+
+- Created a main level for the game complete with enemies and challenging platforming
+- Split the player attack into 3 steps that each have their own hitbox. If the attack button is clicked in succession quickly enough, the steps will cycle
+- Added a player death animation
+- Added a new teeth bat enemy that attacks once and then vanishes
+- Knight enemies now die after being attacked 6 times
+- Added a win condition: “Enemies Left” counter that counts down as you kill enemies. When it reaches 0, you win the game!
+- Updated the game background
+- Made some final edits to the credits
+____________________________________________
+
 Sprint 5:
 
 - Added background and ambient object tiles to the game

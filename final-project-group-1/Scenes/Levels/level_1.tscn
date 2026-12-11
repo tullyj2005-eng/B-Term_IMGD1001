@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c1vlvhf6a4pbl"]
+[gd_scene format=3 uid="uid://bjld0u7pwba78"]
 
 [ext_resource type="Texture2D" uid="uid://bahjudag74hfe" path="res://Assets/Sprites/background spritesheet.png" id="1_ihfcg"]
 [ext_resource type="PackedScene" uid="uid://6n3lb1dkkagn" path="res://Scenes/Pathfinding_Enemy.tscn" id="1_rka8t"]
@@ -225,9 +225,6 @@ bus = &"Music"
 
 [node name="Enemies" type="Node2D" parent="." unique_id=367435909]
 
-[node name="Enemy_4" parent="Enemies" unique_id=1438339991 instance=ExtResource("7_5f3p6")]
-position = Vector2(3115, -427)
-
 [node name="Enemy" parent="Enemies" unique_id=796949551 instance=ExtResource("1_rka8t")]
 position = Vector2(3072, -874)
 collision_layer = 5
@@ -258,6 +255,9 @@ position = Vector2(1269, -1053)
 
 [node name="Enemy_3" parent="Enemies" unique_id=118334987 instance=ExtResource("7_5f3p6")]
 position = Vector2(2515, -906)
+
+[node name="Enemy_4" parent="Enemies" unique_id=1438339991 instance=ExtResource("7_5f3p6")]
+position = Vector2(3115, -427)
 
 [node name="Enemy_5" parent="Enemies" unique_id=2061300635 instance=ExtResource("7_5f3p6")]
 position = Vector2(1781, -77)
