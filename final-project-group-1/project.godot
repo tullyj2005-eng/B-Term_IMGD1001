@@ -25,6 +25,10 @@ run/bg_color=Color(1, 1, 1, 1)
 
 buses/default_bus_layout="uid://boblcyi4imgdo"
 
+[autoload]
+
+Player="*uid://p35688kaps4r"
+
 [display]
 
 window/size/viewport_width=1920
@@ -38,6 +42,7 @@ window/stretch/aspect="expand"
 Player=""
 Enemy=""
 Player_Attack=""
+Count=""
 
 [input]
 

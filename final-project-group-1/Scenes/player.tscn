@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://wr2jnbyd82or" path="res://Scripts/pause_button.gd" id="6_x3wgy"]
 [ext_resource type="AudioStream" uid="uid://dfw4hjts64dxg" path="res://Assets/Sounds/squelchy_jump.mp3" id="10_tx1dd"]
 [ext_resource type="PackedScene" uid="uid://cvut2lxhd6bub" path="res://Scenes/pause_menu.tscn" id="11_pu2lt"]
+[ext_resource type="Script" uid="uid://y743tmyjumgm" path="res://Scenes/enemy_counter.gd" id="14_7dp3o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2ijsl"]
 atlas = ExtResource("3_vgqql")
@@ -1002,6 +1003,16 @@ wait_time = 0.9
 stream = ExtResource("10_tx1dd")
 pitch_scale = 0.8
 bus = &"SFX"
+
+[node name="EnemyCounter" type="Label" parent="." unique_id=1383111100 groups=["Count"]]
+offset_left = 195.0
+offset_top = -191.0
+offset_right = 295.0
+offset_bottom = -168.0
+theme_override_fonts/font = ExtResource("6_3smsa")
+theme_override_font_sizes/font_size = 16
+text = "Enemies Left: 5"
+script = ExtResource("14_7dp3o")
 
 [connection signal="pressed" from="Camera2D/Button" to="Camera2D/Button" method="_on_pressed"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
