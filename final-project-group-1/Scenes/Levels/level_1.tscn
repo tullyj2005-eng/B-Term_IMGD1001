@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bjld0u7pwba78"]
+[gd_scene format=3 uid="uid://c1vlvhf6a4pbl"]
 
 [ext_resource type="Texture2D" uid="uid://bahjudag74hfe" path="res://Assets/Sprites/background spritesheet.png" id="1_ihfcg"]
 [ext_resource type="PackedScene" uid="uid://6n3lb1dkkagn" path="res://Scenes/Pathfinding_Enemy.tscn" id="1_rka8t"]
