@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gn13ypo3paat"]
 
-[ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/groundtiles.png" id="1_b07c4"]
+[ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/Groundtiles.png" id="1_b07c4"]
 [ext_resource type="Texture2D" uid="uid://bahjudag74hfe" path="res://Assets/Sprites/background spritesheet.png" id="1_db73o"]
 [ext_resource type="PackedScene" uid="uid://p35688kaps4r" path="res://Scenes/player.tscn" id="2_2ytpj"]
 [ext_resource type="PackedScene" uid="uid://6n3lb1dkkagn" path="res://Scenes/Pathfinding_Enemy.tscn" id="3_2ytpj"]
@@ -174,3 +174,9 @@ position = Vector2(228, -436)
 
 [node name="Enemy_3" parent="." unique_id=1233532835 instance=ExtResource("6_k8g1k")]
 position = Vector2(1340, -413)
+
+[node name="Enemy_4" parent="." unique_id=1741185448 instance=ExtResource("6_k8g1k")]
+position = Vector2(1804, -415)
+
+[node name="Enemy_5" parent="." unique_id=1622132927 instance=ExtResource("6_k8g1k")]
+position = Vector2(2185, -411)
