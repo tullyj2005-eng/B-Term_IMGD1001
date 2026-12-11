@@ -9,6 +9,8 @@ var health = 100
 var max_health = 100
 var target_frame = 0
 var in_attack = false
+var attack_step = 1
+var last_input_time = 0
 
 @onready var hitbox: CollisionShape2D = $Hitbox
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -71,14 +73,23 @@ func _physics_process(delta: float) -> void:
 	
 	# Handle primary attack
 	if Input.is_action_just_pressed("attack_primary"):
+		# Reset the animation if enough time has passed
+		if (Time.get_ticks_msec() - last_input_time) > 750:
+			attack_step = 1
+		
 		# Play the primary attack animation
 		animated_sprite_attack.visible = true
-		animated_sprite_attack.frame = 0
-		animation_player_attack.play("attack")
+		animation_player_attack.play("attack" + str(attack_step))
+		
+		# Increment the attack step
+		attack_step += 1
+		if attack_step > 3:
+			attack_step = 1
 		
 		# Put the player in the attack state
 		in_attack = true
-		disable_input(1.0)
+		disable_input(0.3)
+		last_input_time = Time.get_ticks_msec()
 	
 	# Flip the sprite
 	if direction > 0:
@@ -86,13 +97,13 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_wings.flip_h = false
 		animated_sprite_attack.flip_h = false
 		animated_sprite_attack.position.x = 22
-		attack_hitbox.position.x = 26.5
+		attack_hitbox.position.x = 27.5
 	elif direction < 0:
 		animated_sprite.flip_h = true
 		animated_sprite_wings.flip_h = true
 		animated_sprite_attack.flip_h = true
 		animated_sprite_attack.position.x = -22
-		attack_hitbox.position.x = -26.5
+		attack_hitbox.position.x = -27.5
 	
 	# Play animations
 	if is_on_floor():
@@ -118,6 +129,7 @@ func disable_input(duration: float) -> void:
 	input_enabled = false
 	await get_tree().create_timer(duration).timeout
 	input_enabled = true
+	animated_sprite_attack.visible = false
 
 
 # Health Bar - it should tick down through the animation depending on how much health the player has

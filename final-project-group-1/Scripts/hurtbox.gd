@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var health := 20
+@export var health := 30
 
 
 func _on_area_entered(area: Area2D) -> void:
