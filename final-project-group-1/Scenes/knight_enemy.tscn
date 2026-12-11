@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://vhuwyy33g27i"]
+[gd_scene format=3 uid="uid://6n3lb1dkkagn"]
 
 [ext_resource type="Script" uid="uid://57peotrdkian" path="res://Scripts/enemy_pathfinding.gd" id="1_sbbxw"]
 [ext_resource type="Texture2D" uid="uid://cam3knfytjatw" path="res://Assets/Sprites/golem.png" id="2_o7gj8"]
+[ext_resource type="Script" uid="uid://mr0cr75qbtjg" path="res://Scripts/hurtbox.gd" id="3_ph5rn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ph5rn"]
 atlas = ExtResource("2_o7gj8")
@@ -238,6 +239,10 @@ radius = 386.04663
 radius = 16.0
 height = 76.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ph5rn"]
+radius = 16.0
+height = 76.0
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1154192444]
 z_index = 4
 script = ExtResource("1_sbbxw")
@@ -260,5 +265,15 @@ target_position = Vector2(-78, 12)
 position = Vector2(-2, -4)
 shape = SubResource("CapsuleShape2D_hk511")
 
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1508342378]
+collision_layer = 2
+script = ExtResource("3_ph5rn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=904915659]
+position = Vector2(-2, -4)
+shape = SubResource("CapsuleShape2D_ph5rn")
+debug_color = Color(0.8752691, 0.31385735, 0.38175583, 0.41960785)
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]

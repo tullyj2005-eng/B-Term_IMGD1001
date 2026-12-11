@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvut2lxhd6bub"]
 
 [ext_resource type="FontFile" uid="uid://ckpxom6pi28k3" path="res://Assets/Fonts/alagard.ttf" id="1_emv3i"]
-[ext_resource type="Script" uid="uid://b8876bmy1kn3v" path="res://Scenes/pause_menu.gd" id="1_k0w1u"]
+[ext_resource type="Script" uid="uid://b8876bmy1kn3v" path="res://Scripts/pause_menu.gd" id="1_k0w1u"]
 
 [sub_resource type="FontVariation" id="FontVariation_ywrq3"]
 base_font = ExtResource("1_emv3i")

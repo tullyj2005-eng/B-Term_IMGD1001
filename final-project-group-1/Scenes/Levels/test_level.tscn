@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://gn13ypo3paat"]
 
-[ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/Groundtiles.png" id="1_b07c4"]
+[ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/groundtiles.png" id="1_b07c4"]
 [ext_resource type="Texture2D" uid="uid://bahjudag74hfe" path="res://Assets/Sprites/background spritesheet.png" id="1_db73o"]
 [ext_resource type="PackedScene" uid="uid://p35688kaps4r" path="res://Scenes/player.tscn" id="2_2ytpj"]
-[ext_resource type="PackedScene" uid="uid://vhuwyy33g27i" path="res://Scenes/Pathfinding_Enemy.tscn" id="3_2ytpj"]
-[ext_resource type="Texture2D" uid="uid://b4lg2xisja7fh" path="res://Assets/Sprites/background spritesheet 3.png" id="3_k8g1k"]
-[ext_resource type="AudioStream" uid="uid://dbqdt13vwsvuv" path="res://Assets/Music/Boss Theme Middle.mp3" id="5_npfmg"]
+[ext_resource type="PackedScene" uid="uid://6n3lb1dkkagn" path="res://Scenes/knight_enemy.tscn" id="3_2ytpj"]
+[ext_resource type="AudioStream" uid="uid://r73nj87eu4j" path="res://Assets/Music/main_theme.mp3" id="5_npfmg"]
+[ext_resource type="PackedScene" uid="uid://drk55cbkc6hts" path="res://Scenes/bat_enemy.tscn" id="6_k8g1k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_npfmg"]
 texture = ExtResource("1_db73o")
@@ -55,8 +55,10 @@ texture_region_size = Vector2i(32, 32)
 1:0/0 = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_npfmg"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x4x4f"]
-texture = ExtResource("3_k8g1k")
+texture = SubResource("CompressedTexture2D_npfmg")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -75,11 +77,7 @@ texture_region_size = Vector2i(32, 32)
 18:0/0 = 0
 19:0/0 = 0
 20:0/0 = 0
-20:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 4.6650734, -16, 4.976078)
-20:0/0/physics_layer_0/polygon_0/one_way = true
 21:0/0 = 0
-21:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 4.976078, -16, 4.6650734)
-21:0/0/physics_layer_0/polygon_0/one_way = true
 22:0/0 = 0
 23:0/0 = 0
 24:0/0 = 0
@@ -90,31 +88,6 @@ texture_region_size = Vector2i(32, 32)
 30:0/0 = 0
 32:0/0 = 0
 33:0/0 = 0
-34:0/0 = 0
-35:0/0 = 0
-38:0/0 = 0
-39:0/0 = 0
-40:0/0 = 0
-41:0/0 = 0
-43:0/0 = 0
-44:0/0 = 0
-46:0/0 = 0
-48:0/0 = 0
-49:0/0 = 0
-50:0/0 = 0
-51:0/0 = 0
-52:0/0 = 0
-53:0/0 = 0
-54:0/0 = 0
-55:0/0 = 0
-56:0/0 = 0
-57:0/0 = 0
-58:0/0 = 0
-59:0/0 = 0
-60:0/0 = 0
-61:0/0 = 0
-62:0/0 = 0
-63:0/0 = 0
 66:0/0 = 0
 67:0/0 = 0
 68:0/0 = 0
@@ -151,36 +124,6 @@ texture_region_size = Vector2i(32, 32)
 30:1/0 = 0
 32:1/0 = 0
 33:1/0 = 0
-34:1/0 = 0
-35:1/0 = 0
-36:1/0 = 0
-37:1/0 = 0
-38:1/0 = 0
-39:1/0 = 0
-40:1/0 = 0
-41:1/0 = 0
-42:1/0 = 0
-43:1/0 = 0
-44:1/0 = 0
-45:1/0 = 0
-46:1/0 = 0
-47:1/0 = 0
-48:1/0 = 0
-49:1/0 = 0
-50:1/0 = 0
-51:1/0 = 0
-52:1/0 = 0
-53:1/0 = 0
-54:1/0 = 0
-55:1/0 = 0
-56:1/0 = 0
-57:1/0 = 0
-58:1/0 = 0
-59:1/0 = 0
-60:1/0 = 0
-61:1/0 = 0
-62:1/0 = 0
-63:1/0 = 0
 66:1/0 = 0
 67:1/0 = 0
 68:1/0 = 0
@@ -191,15 +134,14 @@ texture_region_size = Vector2i(32, 32)
 73:1/0 = 0
 74:1/0 = 0
 75:1/0 = 0
-36:0/0 = 0
-37:0/0 = 0
+34:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_cvnsp"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_wrm1d")
 sources/0 = SubResource("TileSetAtlasSource_npfmg")
-sources/5 = SubResource("TileSetAtlasSource_x4x4f")
+sources/2 = SubResource("TileSetAtlasSource_x4x4f")
 
 [node name="TestLevel" type="Node2D" unique_id=222136292]
 
@@ -222,6 +164,13 @@ position = Vector2(849, -32)
 [node name="Enemy2" parent="." unique_id=1030438016 groups=["Enemy"] instance=ExtResource("3_2ytpj")]
 position = Vector2(1842, -65)
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=773635403]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=622260919]
 stream = ExtResource("5_npfmg")
 autoplay = true
+bus = &"Music"
+
+[node name="Enemy_2" parent="." unique_id=862366356 instance=ExtResource("6_k8g1k")]
+position = Vector2(228, -436)
+
+[node name="Enemy_3" parent="." unique_id=1233532835 instance=ExtResource("6_k8g1k")]
+position = Vector2(1340, -413)
