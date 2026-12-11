@@ -3,7 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/Groundtiles.png" id="1_7wf4f"]
 [ext_resource type="PackedScene" uid="uid://p35688kaps4r" path="res://Scenes/player.tscn" id="2_5wa6w"]
 [ext_resource type="PackedScene" uid="uid://vhuwyy33g27i" path="res://Scenes/Pathfinding_Enemy.tscn" id="3_mr5l8"]
-[ext_resource type="PackedScene" uid="uid://drk55cbkc6hts" path="res://Scenes/Enemy_2.tscn" id="4_wgqqc"]
+[ext_resource type="PackedScene" uid="uid://6n3lb1dkkagn" path="res://Scenes/knight_enemy.tscn" id="4_jvf3t"]
+[ext_resource type="PackedScene" uid="uid://drk55cbkc6hts" path="res://Scenes/bat_enemy.tscn" id="4_wgqqc"]
+>>>>>>> Joe's_branch
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wgqqc"]
 texture = ExtResource("1_7wf4f")
@@ -35,3 +37,10 @@ position = Vector2(325, -48)
 
 [node name="Enemy_2" parent="." unique_id=862366356 instance=ExtResource("4_wgqqc")]
 position = Vector2(107, -45)
+
+[node name="Knight_Enemy" parent="." instance=ExtResource("4_jvf3t")]
+position = Vector2(578, -71)
+
+[node name="Enemy_2" parent="." unique_id=862366356 instance=ExtResource("4_wgqqc")]
+position = Vector2(107, -45)
+>>>>>>> Joe's_branch
