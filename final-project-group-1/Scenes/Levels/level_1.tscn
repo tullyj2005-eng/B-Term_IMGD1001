@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cwtyra4ldyrnl" path="res://Assets/Sprites/background spritesheet 4.png" id="3_5hph3"]
 [ext_resource type="PackedScene" uid="uid://p35688kaps4r" path="res://Scenes/player.tscn" id="4_j7kpp"]
 [ext_resource type="AudioStream" uid="uid://r73nj87eu4j" path="res://Assets/Music/main_theme.mp3" id="5_xgxfi"]
+[ext_resource type="PackedScene" uid="uid://drk55cbkc6hts" path="res://Scenes/bat_enemy.tscn" id="7_5f3p6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bjebc"]
 texture = ExtResource("1_ihfcg")
@@ -224,6 +225,9 @@ bus = &"Music"
 
 [node name="Enemies" type="Node2D" parent="." unique_id=367435909]
 
+[node name="Enemy_4" parent="Enemies" unique_id=1438339991 instance=ExtResource("7_5f3p6")]
+position = Vector2(3115, -427)
+
 [node name="Enemy" parent="Enemies" unique_id=796949551 instance=ExtResource("1_rka8t")]
 position = Vector2(3072, -874)
 collision_layer = 5
@@ -248,3 +252,24 @@ collision_mask = 5
 position = Vector2(889, -106)
 collision_layer = 5
 collision_mask = 5
+
+[node name="Enemy_2" parent="Enemies" unique_id=862366356 instance=ExtResource("7_5f3p6")]
+position = Vector2(1269, -1053)
+
+[node name="Enemy_3" parent="Enemies" unique_id=118334987 instance=ExtResource("7_5f3p6")]
+position = Vector2(2515, -906)
+
+[node name="Enemy_5" parent="Enemies" unique_id=2061300635 instance=ExtResource("7_5f3p6")]
+position = Vector2(1781, -77)
+
+[node name="Enemy_6" parent="Enemies" unique_id=1666530622 instance=ExtResource("7_5f3p6")]
+position = Vector2(197, -656)
+
+[node name="Enemy_7" parent="Enemies" unique_id=930958671 instance=ExtResource("7_5f3p6")]
+position = Vector2(-322, -653)
+
+[node name="Enemy_8" parent="Enemies" unique_id=673615702 instance=ExtResource("7_5f3p6")]
+position = Vector2(554, -1327)
+
+[node name="Enemy_9" parent="Enemies" unique_id=541234334 instance=ExtResource("7_5f3p6")]
+position = Vector2(1531, -1711)
