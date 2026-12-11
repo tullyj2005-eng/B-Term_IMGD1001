@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var ray_overshoot := 64.0   # how far past the player the ray reaches
 @export var bounce_time := 0.3      # how long the bat flies back after hitting the player
 @export var dash = 300
+@export var damage := 10
 
 @onready var raycast: RayCast2D = $RayCast2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -13,6 +14,7 @@ extends CharacterBody2D
 var target: Node2D = null      #
 var is_attacking := false
 var bounce_timer := 0.0
+var spent := false
 
 
 func _ready() -> void:
@@ -22,11 +24,18 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if spent:   # NEW: already used its one hit, do nothing
+		return
+
 	# Bouncing back after hitting the player: keep the bounce velocity until the timer runs out
 	if bounce_timer > 0.0:
 		bounce_timer -= delta
 		move_and_slide()
+		if bounce_timer <= 0.0:   # NEW: bounce finished, the kamikaze bat is done
+			disappear()
 		return
+	
+	
 
 	var player := get_visible_player()
 
@@ -42,7 +51,7 @@ func _physics_process(delta: float) -> void:
 		dx = player.global_position.x - global_position.x
 		sprite.flip_h = dx < 0.0   # face the player
 		velocity.x = signf(dx) * speed
-		if absf(dx) <= attack_range:
+		if global_position.distance_to(get_aim_point(player)) <= attack_range:   # close on both axes, not just left/right
 			attack_player(player, dx)
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, speed)
@@ -70,18 +79,19 @@ func get_visible_player() -> Node2D:
 
 # Center of the player's collision shape, withou this the raycast points at his feet
 func get_aim_point(body: Node2D) -> Vector2:
-	var shape := body.get_node_or_null("CollisionShape2D") as CollisionShape2D
-	if shape:
-		return shape.global_position
+	for child in body.get_children():
+		if child is CollisionShape2D and child.shape:
+			return child.global_position
 	return body.global_position
 
 
 func attack_player(player, dx) -> void:
 	sprite.flip_h = dx < 0.0   # face the player
 	velocity.x = signf(dx) * dash
-	if hit_player(player) or absf(dx) <= 4:   # it hit the player: bounce off
+	if hit_player(player):   # it hit the player: bounce off
 		velocity.x = signf(dx) * -dash
 		bounce_timer = bounce_time
+		player.damaged(damage)   # hurt the player once, only when it actually hits
 
 
 # True if the bat bumped into the player on its last move
@@ -90,6 +100,13 @@ func hit_player(player) -> bool:
 		if get_slide_collision(i).get_collider() == player:
 			return true
 	return false
+	
+func disappear() -> void:
+	spent = true
+	visible = false
+	velocity = Vector2.ZERO
+	$CollisionShape2D.set_deferred("disabled", true)   
+	$Area2D.set_deferred("monitoring", false) 
 
 
 
