@@ -243,7 +243,7 @@ height = 76.0
 radius = 16.0
 height = 76.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=1154192444]
+[node name="Enemy" type="CharacterBody2D" unique_id=1154192444 groups=["Enemy"]]
 z_index = 4
 script = ExtResource("1_sbbxw")
 
@@ -268,7 +268,6 @@ position = Vector2(-2, -4)
 shape = SubResource("CapsuleShape2D_hk511")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1508342378]
-collision_layer = 2
 script = ExtResource("3_ph5rn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=904915659]
