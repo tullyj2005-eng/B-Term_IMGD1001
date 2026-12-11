@@ -50,7 +50,10 @@ func _physics_process(delta: float) -> void:
 	
 	# Check if input is enabled; if not, skip all following code
 	if not input_enabled:
-		animated_sprite.play("attack")
+		if in_attack == true:
+			animated_sprite.play("attack")
+		else:
+			animated_sprite.play("death")
 		return
 	
 	# Handle jump
@@ -132,7 +135,8 @@ func get_health_frame() -> int:
 
 func update_health_bar():
 	if health <= 0:
-		hitbox.disabled = true
+		in_attack = false
+		disable_input(1.0)
 		timer_2.start()
 	target_frame = get_health_frame()
 	if target_frame > health_bar.frame:

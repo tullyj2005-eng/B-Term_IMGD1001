@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://gn13ypo3paat"]
 
-[ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/Groundtiles.png" id="1_b07c4"]
+[ext_resource type="Texture2D" uid="uid://cqpmdp32e14f0" path="res://Assets/Sprites/groundtiles.png" id="1_b07c4"]
 [ext_resource type="Texture2D" uid="uid://bahjudag74hfe" path="res://Assets/Sprites/background spritesheet.png" id="1_db73o"]
 [ext_resource type="PackedScene" uid="uid://p35688kaps4r" path="res://Scenes/player.tscn" id="2_2ytpj"]
-[ext_resource type="PackedScene" uid="uid://vhuwyy33g27i" path="res://Scenes/Pathfinding_Enemy.tscn" id="3_2ytpj"]
+[ext_resource type="PackedScene" uid="uid://6n3lb1dkkagn" path="res://Scenes/knight_enemy.tscn" id="3_2ytpj"]
 [ext_resource type="AudioStream" uid="uid://r73nj87eu4j" path="res://Assets/Music/main_theme.mp3" id="5_npfmg"]
-[ext_resource type="PackedScene" uid="uid://drk55cbkc6hts" path="res://Scenes/Enemy_2.tscn" id="6_k8g1k"]
+[ext_resource type="PackedScene" uid="uid://drk55cbkc6hts" path="res://Scenes/bat_enemy.tscn" id="6_k8g1k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_npfmg"]
 texture = ExtResource("1_db73o")
@@ -56,7 +56,6 @@ texture_region_size = Vector2i(32, 32)
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_npfmg"]
-load_path = "res://.godot/imported/background_spritesheet_large.png-06a8301ab8239ea7413bb2f77aeda070.ctex"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x4x4f"]
 texture = SubResource("CompressedTexture2D_npfmg")
@@ -135,7 +134,6 @@ texture_region_size = Vector2i(32, 32)
 73:1/0 = 0
 74:1/0 = 0
 75:1/0 = 0
-34:0/size_in_atlas = Vector2i(30, 2)
 34:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_cvnsp"]

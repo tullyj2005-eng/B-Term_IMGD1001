@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://57peotrdkian" path="res://Scripts/enemy_pathfinding.gd" id="1_sbbxw"]
 [ext_resource type="Texture2D" uid="uid://cam3knfytjatw" path="res://Assets/Sprites/golem.png" id="2_o7gj8"]
-[ext_resource type="Script" uid="uid://mr0cr75qbtjg" path="res://Scenes/hurtbox.gd" id="3_ph5rn"]
+[ext_resource type="Script" uid="uid://mr0cr75qbtjg" path="res://Scripts/hurtbox.gd" id="3_ph5rn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ph5rn"]
 atlas = ExtResource("2_o7gj8")

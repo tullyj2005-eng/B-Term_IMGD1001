@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://drk55cbkc6hts"]
 
-[ext_resource type="Script" uid="uid://bmrogy2jfx1ma" path="res://Scripts/Flying_enemy_pathfinding.gd" id="1_0y2n2"]
+[ext_resource type="Script" uid="uid://bmrogy2jfx1ma" path="res://Scripts/flying_enemy_pathfinding.gd" id="1_0y2n2"]
 [ext_resource type="Texture2D" uid="uid://cdkxxm8pk50nx" path="res://Assets/Sprites/Enemy_Sprite_2.png" id="2_3a63t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cbhad"]
@@ -68,7 +68,6 @@ target_position = Vector2(-221, 2)
 position = Vector2(0, -3)
 scale = Vector2(0.6, 0.6)
 shape = SubResource("CircleShape2D_ntio1")
-disabled = true
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
