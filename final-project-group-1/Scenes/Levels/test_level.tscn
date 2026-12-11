@@ -174,3 +174,9 @@ position = Vector2(228, -436)
 
 [node name="Enemy_3" parent="." unique_id=1233532835 instance=ExtResource("6_k8g1k")]
 position = Vector2(1340, -413)
+
+[node name="Enemy_4" parent="." unique_id=1741185448 instance=ExtResource("6_k8g1k")]
+position = Vector2(1804, -415)
+
+[node name="Enemy_5" parent="." unique_id=1622132927 instance=ExtResource("6_k8g1k")]
+position = Vector2(2185, -411)
